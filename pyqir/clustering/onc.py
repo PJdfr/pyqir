@@ -45,7 +45,7 @@ def cluster_kmeans_base(
     """
     x = _corr_to_distance_matrix(corr)
     n = x.shape[0]
-    max_k = max_clusters or max(2, n // 2)
+    max_k = min(max_clusters or max(2, n // 2), n - 1)  # silhouette requires k < n_samples
 
     best_score = -1.0
     best_km = None
